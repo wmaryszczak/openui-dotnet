@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New package `OpenUI.Lang.Extensions.AI`. `OpenUIToolContract` reads Microsoft.Extensions.AI `AIFunction`s two ways: as the `IOpenUIToolProvider` a program's `Query` and `Mutation` call, and as the `ToolDescriptor`s the system prompt prints, so the prompt and the runtime cannot disagree about a tool's name, parameters or result shape. `FromMethods` builds it from a class's public methods with `AIFunctionFactory`; `[ReadOnlyTool]` marks the ones a `Query` may call and `[HiddenTool]` leaves one out; a `readOnlyHint` annotation, as MCP carries, also counts as `Read`. `OpenUIReplyStream` streams an `IChatClient`'s reply as text for a renderer, with the library's prompt first and the model's own tool calling cleared, so data reaches the page through the contract and never through the model's tokens.
+
 ## 1.1.0
 
 First release of `OpenUI.Lang.Blazor` and `OpenUI.Lang.Blazor.Mud`.
