@@ -35,5 +35,9 @@ await session.ConsumeAsync(reply.StreamAsync("Hotels in Palma next weekend"));
 - **Shells spawned by an interactive Copilot CLI** export `COPILOT_CLI_PATH`, which makes the SDK look
   for the CLI's runtime instead of its own and fail to start. The client clears those variables
   process-wide before starting (`IgnoreInheritedCliEnvironment`).
+- **The user's MCP servers.** The runtime starts the servers in `~/.copilot/mcp-config.json` for every
+  session, even with an empty `Mcp.Servers`, so each reply would spawn them again. With `GitHubToken`
+  set the client points sessions at a private configuration directory and none start; with the stored
+  login it cannot (the login is read from the user's directory) unless you set `ConfigDirectory`.
 - The SDK downloads a pinned native runtime at **build** time for the build machine's RID; publish with a
   RID matching where the app runs.

@@ -32,6 +32,15 @@ public sealed class CopilotChatClientOptions
     /// </summary>
     public string? GitHubToken { get; set; }
 
+    /// <summary>
+    /// The Copilot configuration directory sessions use instead of the user's own (<c>~/.copilot</c>).
+    /// The user's directory holds their <c>mcp-config.json</c>, and the runtime starts those MCP servers
+    /// for every session even though this client passes none, so each reply would spawn them again.
+    /// Null (default) uses a private per-process directory when <see cref="GitHubToken"/> is set, and the
+    /// user's directory otherwise, because the stored CLI login is read from there.
+    /// </summary>
+    public string? ConfigDirectory { get; set; }
+
     /// <summary>Last-word customization of the client, after the defaults are set.</summary>
     public Action<CopilotClientOptions>? ConfigureClient { get; set; }
 

@@ -155,6 +155,13 @@ public sealed class CopilotChatClient : IChatClient
             },
             Events = new SessionEventOptions { Streaming = true },
         };
+        var configDirectory = ResolveConfigDirectory(_options);
+        if (configDirectory is not null)
+        {
+            Directory.CreateDirectory(configDirectory);
+            options.ConfigDirectory = configDirectory;
+        }
+
         if (!string.IsNullOrWhiteSpace(system))
         {
             options.SystemMessage = new SystemMessageConfig { Mode = SystemMessageMode.Replace, Content = system };
@@ -163,6 +170,11 @@ public sealed class CopilotChatClient : IChatClient
         _options.ConfigureSession?.Invoke(options);
         return options;
     }
+
+    internal static string? ResolveConfigDirectory(CopilotChatClientOptions options) =>
+        !string.IsNullOrWhiteSpace(options.ConfigDirectory) ? options.ConfigDirectory
+        : string.IsNullOrWhiteSpace(options.GitHubToken) ? null
+        : Path.Combine(Path.GetTempPath(), "openui-copilot", Environment.ProcessId.ToString(), "config");
 
     private static string DefaultWorkingDirectory()
     {

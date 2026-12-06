@@ -6,6 +6,16 @@ namespace OpenUI.Lang.Extensions.Copilot.Tests;
 public class CopilotChatClientTests
 {
     [Fact]
+    public void Config_directory_is_private_with_a_token_and_the_users_own_without_one()
+    {
+        Assert.Null(CopilotChatClient.ResolveConfigDirectory(new CopilotChatClientOptions()));
+        Assert.Equal("/cfg", CopilotChatClient.ResolveConfigDirectory(new CopilotChatClientOptions { ConfigDirectory = "/cfg" }));
+
+        var isolated = CopilotChatClient.ResolveConfigDirectory(new CopilotChatClientOptions { GitHubToken = "t" });
+        Assert.StartsWith(Path.GetTempPath(), isolated);
+    }
+
+    [Fact]
     public void Fold_sends_a_single_user_message_verbatim_and_joins_system_messages()
     {
         var (system, prompt) = CopilotChatClient.Fold(
