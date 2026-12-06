@@ -235,6 +235,8 @@ A program that renders can still have errors, such as a statement the model got 
 builder.Services.AddSingleton(new OpenUIViewOptions { ShowAllErrors = builder.Environment.IsDevelopment() });
 ```
 
+To show which tools a program called, while they run and afterwards, wrap the tools in an `OpenUIToolCallLog`, one per program, and pass the log as `Tools`. Its `Changed` event fires on the calling thread when a call starts or ends, so redraw through `InvokeAsync`; `Calls` lists each call's tool, arguments, status, duration and result or error. Only an `OpenUIToolException`'s message is meant for users.
+
 bUnit covers most of a view, but it runs no MudBlazor JavaScript, so it can't open a select's popover, and it misses writes that land after the last render, such as a default seeded once the stream ends. Check views that write in a real browser. The cheapest place is a preview page in the host that draws programs over fixed sample data, with no sign-in and the real MudBlazor scripts.
 
 ### Writing a component package

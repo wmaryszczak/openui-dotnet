@@ -6,6 +6,7 @@
 - New package `OpenUI.Lang.Extensions.Copilot`. `CopilotChatClient` is an `IChatClient` over the GitHub Copilot SDK 2.0.8 that opens a throwaway session per reply with tools, MCP servers, extensions, skills, hooks and repository instructions all off, replaces the agent system prompt with the conversation's system messages, streams the deltas and deletes the session afterwards. It clears the `COPILOT_CLI_*` variables an interactive Copilot CLI exports so a host started from such a shell can load the SDK runtime.
 - `CopilotChatClientOptions.GitHubToken` authenticates with an explicit token instead of the stored Copilot CLI login (no macOS Keychain access).
 - `CopilotChatClientOptions.ConfigDirectory` gives sessions their own Copilot configuration directory, so the user's `~/.copilot/mcp-config.json` servers are not started for every reply. It defaults to a private per-process directory when `GitHubToken` is set.
+- `OpenUIToolCallLog` wraps an `IOpenUIToolProvider` and records every call a program makes: the tool, its arguments, when it started, how long it took, and what it returned or threw (`OpenUIToolCall`, `OpenUIToolCallStatus`). `Changed` fires when a call starts or ends, so a host can show progress while tools run and a report of which data sources answered afterwards.
 
 ## 1.1.0
 
