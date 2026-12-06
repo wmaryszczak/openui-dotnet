@@ -27,8 +27,11 @@ await session.ConsumeAsync(reply.StreamAsync("Hotels in Palma next weekend"));
 
 - **macOS keychain and the `dotnet` muxer.** The stored login lives in the system keychain and macOS
   only releases it to an app host. Starting the app with `dotnet run` or the built executable works;
-  `dotnet MyApp.dll` and test hosts report "Not authenticated" after about a minute. Use a token
-  variable in those cases.
+  `dotnet MyApp.dll` and test hosts report "Not authenticated" after about a minute, and every
+  rebuilt executable is a new application to the keychain, so a password prompt reappears after each
+  build. Set `CopilotChatClientOptions.GitHubToken` (a fine-grained personal access token with the
+  **Copilot Requests** permission, supplied through user secrets or an environment variable) to skip
+  the stored login altogether.
 - **Shells spawned by an interactive Copilot CLI** export `COPILOT_CLI_PATH`, which makes the SDK look
   for the CLI's runtime instead of its own and fail to start. The client clears those variables
   process-wide before starting (`IgnoreInheritedCliEnvironment`).

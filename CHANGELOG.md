@@ -4,6 +4,7 @@
 
 - New package `OpenUI.Lang.Extensions.AI`. `OpenUIToolContract` reads Microsoft.Extensions.AI `AIFunction`s two ways: as the `IOpenUIToolProvider` a program's `Query` and `Mutation` call, and as the `ToolDescriptor`s the system prompt prints, so the prompt and the runtime cannot disagree about a tool's name, parameters or result shape. `FromMethods` builds it from a class's public methods with `AIFunctionFactory`; `[ReadOnlyTool]` marks the ones a `Query` may call and `[HiddenTool]` leaves one out; a `readOnlyHint` annotation, as MCP carries, also counts as `Read`. `OpenUIReplyStream` streams an `IChatClient`'s reply as text for a renderer, with the library's prompt first and the model's own tool calling cleared, so data reaches the page through the contract and never through the model's tokens.
 - New package `OpenUI.Lang.Extensions.Copilot`. `CopilotChatClient` is an `IChatClient` over the GitHub Copilot SDK 2.0.8 that opens a throwaway session per reply with tools, MCP servers, extensions, skills, hooks and repository instructions all off, replaces the agent system prompt with the conversation's system messages, streams the deltas and deletes the session afterwards. It clears the `COPILOT_CLI_*` variables an interactive Copilot CLI exports so a host started from such a shell can load the SDK runtime.
+- `CopilotChatClientOptions.GitHubToken` authenticates with an explicit token instead of the stored Copilot CLI login (no macOS Keychain access).
 
 ## 1.1.0
 

@@ -24,6 +24,14 @@ public sealed class CopilotChatClientOptions
     /// </summary>
     public bool IgnoreInheritedCliEnvironment { get; set; } = true;
 
+    /// <summary>
+    /// A GitHub token (for example a fine-grained personal access token with the <c>Copilot Requests</c>
+    /// permission) used instead of the user signed in to the Copilot CLI. When set, the runtime never reads
+    /// the stored CLI login, so on macOS no Keychain prompt appears. Keep it out of source control: supply it
+    /// through user secrets or an environment variable. Null (default) uses the logged-in user.
+    /// </summary>
+    public string? GitHubToken { get; set; }
+
     /// <summary>Last-word customization of the client, after the defaults are set.</summary>
     public Action<CopilotClientOptions>? ConfigureClient { get; set; }
 

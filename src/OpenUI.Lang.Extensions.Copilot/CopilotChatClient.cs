@@ -196,6 +196,11 @@ public sealed class CopilotChatClient : IChatClient
             }
 
             var clientOptions = new CopilotClientOptions { Mode = CopilotClientMode.CodingAgent };
+            if (!string.IsNullOrWhiteSpace(_options.GitHubToken))
+            {
+                clientOptions.GitHub = new ClientGitHubOptions { Token = _options.GitHubToken, UseLoggedInUser = false };
+            }
+
             _options.ConfigureClient?.Invoke(clientOptions);
             var client = new CopilotClient(clientOptions);
             await client.StartAsync(ct).ConfigureAwait(false);
