@@ -7,6 +7,7 @@ A .NET implementation of [OpenUI Lang](https://github.com/thesysdev/openui), the
 | `OpenUI.Lang.Core` | The language: parse a model's response as it streams, check it against your component library, evaluate state, queries and actions, merge edits, and build the system prompt. No dependencies beyond the .NET base library. |
 | `OpenUI.Lang.AspNetCore` | The chat endpoint for the stock `@openuidev/react-ui` chat. It streams the reply of any [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai) `IChatClient`. |
 | `OpenUI.Lang.Extensions.AI` | One tool contract between the model and your data: `AIFunction`s written once become the tools a program's `Query` and `Mutation` call and the signatures the prompt prints, and `OpenUIReplyStream` feeds a renderer from any `IChatClient`. See its [README](src/OpenUI.Lang.Extensions.AI/README.md). |
+| `OpenUI.Lang.Extensions.Copilot` | A plain-completion `IChatClient` over the GitHub Copilot SDK: a developer's Copilot subscription drives `OpenUIReplyStream` with every agent tool disabled. For development and internal tools. See its [README](src/OpenUI.Lang.Extensions.Copilot/README.md). |
 
 ```sh
 dotnet add package OpenUI.Lang.Core

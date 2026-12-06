@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>OpenUI.Lang.Extensions.Copilot</RootNamespace>
+    <PackageId>OpenUI.Lang.Extensions.Copilot</PackageId>
+    <Description>An IChatClient over the GitHub Copilot SDK for OpenUI Lang: streams plain completions from a developer's Copilot subscription with every agent tool disabled, so the model only writes OpenUI programs and data stays behind the renderer's tool contract.</Description>
+    <PackageTags>openui;openui-lang;generative-ui;llm;github-copilot;copilot-sdk;microsoft-extensions-ai</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Session extension opt-out is an experimental API in the SDK. -->
+    <NoWarn>$(NoWarn);MCPSDK001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenUI.Lang.Extensions.Copilot.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Copilot.SDK" Version="2.0.8" />
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>
